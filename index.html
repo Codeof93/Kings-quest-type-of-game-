@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>Crown of the Wandering Stars</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#f5ead0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;user-select:none;font-family:'Crimson Text',serif}
+#gw{display:flex;flex-direction:column;height:100dvh;max-width:640px;margin:0 auto;width:100%;position:relative}
+
+/* ── TITLE ── */
+#ts{position:absolute;inset:0;z-index:200;background:#060408;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center}
+.starf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twk var(--d) infinite var(--dl)}
+@keyframes twk{0%,100%{opacity:.15}50%{opacity:1}}
+.ttl{font-family:'Cinzel',serif;font-size:clamp(22px,6.5vw,42px);color:#d4a83a;line-height:1.2;letter-spacing:.04em;position:relative;z-index:2;text-shadow:0 2px 40px rgba(212,168,58,.5)}
+.tcrn{font-size:clamp(30px,8vw,52px);position:relative;z-index:2;margin-bottom:.4rem}
+.tsub{font-style:italic;color:#b89a6a;font-size:clamp(13px,3.5vw,16px);margin:.5rem 0 2rem;position:relative;z-index:2}
+.tbtn{font-family:'Cinzel',serif;font-size:14px;letter-spacing:.12em;color:#1a0e04;background:linear-gradient(160deg,#e8c96a,#c9a030,#a07820);border:none;padding:13px 36px;border-radius:2px;cursor:pointer;position:relative;z-index:2;box-shadow:0 3px 20px rgba(200,160,40,.35)}
+.tbtn:active{transform:scale(.97)}
+.thint{font-size:10px;font-family:'Cinzel',serif;letter-spacing:.15em;color:#6a5030;position:relative;z-index:2;margin-top:1rem}
+
+/* ── SCENE ── */
+#sc{position:relative;flex:1;overflow:hidden;min-height:0;cursor:crosshair}
+#bgc{width:100%;height:100%;display:block}
+#hero{position:absolute;bottom:0;transition:left .35s ease;pointer-events:none;z-index:8}
+#heroc{display:block}
+
+/* hotspots */
+.hs{position:absolute;cursor:pointer;z-index:10;border-radius:4px}
+.hs:active{background:rgba(255,220,80,.07)!important}
+
+/* room name flash */
+#rlbl{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:'Cinzel',serif;font-size:11px;letter-spacing:.18em;color:#d4a83a;background:rgba(5,3,1,.78);border:.5px solid rgba(180,130,40,.4);padding:4px 14px;border-radius:2px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:20;white-space:nowrap}
+#rlbl.show{opacity:1}
+
+/* exit buttons */
+.exbtn{position:absolute;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.08em;color:#c8a040;background:rgba(5,3,1,.72);border:.5px solid rgba(180,130,40,.35);padding:5px 10px;border-radius:2px;cursor:pointer;z-index:12;white-space:nowrap}
+.exbtn:active{background:rgba(180,130,40,.18)}
+
+/* ── VERB WHEEL ── */
+#vw{position:absolute;display:none;z-index:50;transform:translate(-50%,-50%)}
+.vwrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;background:rgba(8,4,1,.96);border:1px solid #7a5520;border-radius:6px;padding:5px;box-shadow:0 4px 24px rgba(0,0,0,.8)}
+.vbtn{font-family:'Cinzel',serif;font-size:10px;color:#d4b870;background:rgba(255,200,80,.04);border:.5px solid rgba(180,130,40,.25);border-radius:3px;padding:8px 5px;cursor:pointer;letter-spacing:.04em;text-align:center;white-space:nowrap}
+.vbtn:active{background:rgba(180,130,40,.22)}
+
+/* ── NARRATOR ── */
+#narbox{background:linear-gradient(180deg,rgba(8,4,1,.97),rgba(14,8,2,1));border-top:1px solid #4a3010;padding:11px 15px 9px;min-height:88px;max-height:125px;flex-shrink:0;cursor:pointer}
+#nartxt{font-style:italic;font-size:clamp(14px,4vw,16px);line-height:1.55;color:#ede0c0}
+#narcont{font-family:'Cinzel',serif;font-size:10px;color:#7a5820;text-align:right;margin-top:3px;letter-spacing:.1em;opacity:0;transition:opacity .3s}
+#narcont.show{opacity:1}
+
+/* ── BOTTOM BAR ── */
+#botbar{display:flex;align-items:center;justify-content:space-between;background:rgba(6,3,1,.99);border-top:.5px solid rgba(180,130,40,.18);padding:7px 12px;gap:8px;flex-shrink:0}
+.barbtn{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.07em;background:transparent;border:.5px solid rgba(180,130,40,.35);border-radius:2px;padding:7px 13px;cursor:pointer;color:#c8a040}
+.barbtn:active{background:rgba(180,130,40,.15)}
+#barloc{font-family:'Cinzel',serif;font-size:10px;color:#6a4e20;letter-spacing:.14em;flex:1;text-align:center}
+
+/* ── INVENTORY ── */
+#invpanel{position:absolute;bottom:0;left:0;right:0;background:rgba(6,3,1,.98);border-top:1px solid #5a3a10;transform:translateY(100%);transition:transform .28s ease;z-index:40;padding:11px 12px 12px}
+#invpanel.open{transform:translateY(0)}
+.invhdr{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.12em;color:#c8a040;display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.invx{background:none;border:none;color:#7a5820;font-size:18px;cursor:pointer}
+#invgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:130px;overflow-y:auto}
+.iitem{aspect-ratio:1;background:rgba(180,130,40,.05);border:.5px solid rgba(180,130,40,.2);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:3px}
+.iitem:active,.iitem.sel{background:rgba(180,130,40,.18);border-color:#c8a040}
+.iico{font-size:20px;line-height:1}
+.iname{font-size:8px;font-family:'Cinzel',serif;color:#b09060;text-align:center;margin-top:2px;line-height:1.2}
+#invdesc{margin-top:8px;font-size:13px;font-style:italic;color:#9a8060;min-height:28px;line-height:1.4}
+
+/* ── DIALOGUE ── */
+#dlgpanel{position:absolute;bottom:0;left:0;right:0;background:rgba(6,3,1,.97);border-top:1px solid #5a3a10;padding:11px 12px;z-index:45;display:none}
+#dlgnpc{font-family:'Cinzel',serif;font-size:12px;color:#c8a040;letter-spacing:.1em;margin-bottom:9px}
+.dchoice{display:block;width:100%;text-align:left;font-family:'Crimson Text',serif;font-size:15px;color:#ede0c0;background:transparent;border:.5px solid rgba(180,130,40,.18);border-radius:3px;padding:9px 11px;margin-bottom:5px;cursor:pointer;line-height:1.4}
+.dchoice:active{background:rgba(180,130,40,.12)}
+
+/* ── FADE ── */
+#fadelay{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:100;transition:opacity .35s}
+#fadelay.in{opacity:1;pointer-events:all}
+</style>
+</head>
+<body>
+<div id="gw">
+
+<!-- TITLE SCREEN -->
+<div id="ts">
+  <div class="starf" id="starfield"></div>
+  <div class="tcrn">♛</div>
+  <div class="ttl">Crown of the<br>Wandering Stars</div>
+  <div class="tsub">"It's a lot of ground to cover.<br>He'd best get back to it."</div>
+  <button class="tbtn" onclick="startGame()">BEGIN YOUR QUEST</button>
+  <div class="thint">TAP · EXPLORE · DISCOVER</div>
+</div>
+
+<!-- SCENE -->
+<div id="sc">
+  <canvas id="bgc"></canvas>
+  <div id="hero"><canvas id="heroc" width="28" height="48"></canvas></div>
+  <div id="rlbl"></div>
+  <div id="vw">
+    <div class="vwrap">
+      <button class="vbtn" onclick="doVerb('Look')">👁 Look</button>
+      <button class="vbtn" onclick="doVerb('Talk')">💬 Talk</button>
+      <button class="vbtn" onclick="doVerb('Take')">✋ Take</button>
+      <button class="vbtn" onclick="doVerb('Use')">⚙ Use</button>
+      <button class="vbtn" onclick="doVerb('Give')">🤲 Give</button>
+      <button class="vbtn" onclick="doVerb('Push')">👐 Push</button>
+    </div>
+  </div>
+  <div id="fadelay"></div>
+</div>
+
+<!-- NARRATOR -->
+<div id="narbox" onclick="advNarr()">
+  <div id="nartxt">Tap the button above to begin your journey...</div>
+  <div id="narcont">tap to continue ›</div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div id="botbar">
+  <button class="barbtn" onclick="toggleInv()">🎒 Items</button>
+  <div id="barloc">ALDENMERE</div>
+  <button class="barbtn" onclick="showNarr(['The full menu — save, load, options — will be in the complete release.'])">≡ Menu</button>
+</div>
+
+<!-- INVENTORY -->
+<div id="invpanel">
+  <div class="invhdr"><span>INVENTORY</span><button class="invx" onclick="toggleInv()">✕</button></div>
+  <div id="invgrid"></div>
+  <div id="invdesc"></div>
+</div>
+
+<!-- DIALOGUE -->
+<div id="dlgpanel">
+  <div id="dlgnpc"></div>
+  <div id="dlgchoices"></div>
+</div>
+
+</div><!-- end #gw -->
+
+<script>
+// ══════════════════════════════════════════
+//  CANVAS SETUP
+// ══════════════════════════════════════════
+const bgc = document.getElementById('bgc');
+const ctx = bgc.getContext('2d');
+
+function resizeCanvas() {
+  const sc = document.getElementById('sc');
+  bgc.width  = sc.offsetWidth;
+  bgc.height = sc.offsetHeight;
+  drawCurrentRoom();
+}
+
+// ── Drawing helpers ──────────────────────
+function linGrad(y0, col0, y1, col1) {
+  const g = ctx.createLinearGradient(0, y0, 0, y1);
+  g.addColorStop(0, col0);
+  g.addColorStop(1, col1);
+  return g;
+}
+
+function radGrad(x, y, r, col0, col1) {
+  const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+  g.addColorStop(0, col0);
+  g.addColorStop(1, col1);
+  return g;
+}
+
+function ditherFill(x, y, w, h, col, alpha) {
+  alpha = alpha || 0.05;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = col;
+  for (let i = 0; i < w; i += 3)
+    for (let j = 0; j < h; j += 3)
+      if ((i + j) % 6 === 0) ctx.fillRect(x + i, y + j, 2, 2);
+  ctx.restore();
+}
+
+// Stone wall tiles
+function drawStones(x, y, w, h, baseCol, mortarCol) {
+  const rowH = [16, 14, 15, 16, 14, 15, 16];
+  let cy = y;
+  rowH.forEach((rh, ri) => {
+    if (cy >= y + h) return;
+    ctx.fillStyle = mortarCol;
+    ctx.fillRect(x, cy, w, rh);
+    const offset = (ri % 2) * 26;
+    for (let bx = x - offset; bx < x + w; bx += 52) {
+      const bw = Math.min(50, x + w - bx - 1);
+      if (bw < 5) continue;
+      ctx.fillStyle = baseCol;
+      ctx.fillRect(bx + 1, cy + 1, bw, rh - 2);
+      // subtle gradient on each stone
+      const sg = ctx.createLinearGradient(bx, cy, bx, cy + rh);
+      sg.addColorStop(0, 'rgba(255,255,255,0.06)');
+      sg.addColorStop(1, 'rgba(0,0,0,0.1)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(bx + 1, cy + 1, bw, rh - 2);
+    }
+    cy += rh;
+  });
+}
+
+// Organic foliage blob
+function drawFoliage(cx, cy, rx, ry, colors, layers) {
+  layers = layers || 4;
+  for (let i = layers - 1; i >= 0; i--) {
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.beginPath();
+    const pts = 9 + i;
+    for (let p = 0; p < pts; p++) {
+      const a = (p / pts) * Math.PI * 2;
+      const jitter = 0.72 + Math.sin(p * 3.7 + i) * 0.28;
+      const dx = Math.cos(a) * rx * jitter * (1 - i * 0.13);
+      const dy = Math.sin(a) * ry * jitter * (1 - i * 0.1);
+      p === 0 ? ctx.moveTo(cx + dx, cy + dy) : ctx.lineTo(cx + dx, cy + dy);
+    }
+    ctx.closePath();
+    ctx.fill();
+    // dark inner texture
+    ctx.save();
+    ctx.globalAlpha = 0.1;
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    for (let p = 0; p < pts; p++) {
+      const a = (p / pts) * Math.PI * 2;
+      const dx = Math.cos(a) * rx * 0.55 * (1 - i * 0.13);
+      const dy = Math.sin(a) * ry * 0.55 * (1 - i * 0.1);
+      p === 0 ? ctx.moveTo(cx + dx, cy + dy) : ctx.lineTo(cx + dx, cy + dy);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// Cobblestone road
+function drawCobbles(y, h) {
+  const W = bgc.width;
+  ctx.fillStyle = '#6a5e48';
+  ctx.fillRect(0, y, W, h);
+  const numRows = Math.ceil(h / 13);
+  for (let r = 0; r < numRows; r++) {
+    const offset = (r % 2) * 18;
+    for (let col = 0; col < Math.ceil(W / 36) + 1; col++) {
+      const cx = col * 36 - offset + ((r * 7) % 5);
+      const cy = y + r * 13;
+      ctx.fillStyle = r % 3 === 0 ? '#7a6e58' : r % 3 === 1 ? '#6e6248' : '#746850';
+      ctx.fillRect(cx, cy, 31, 11);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(cx, cy, 31, 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.15)';
+      ctx.fillRect(cx, cy + 9, 31, 2);
+    }
+  }
+  ctx.save();
+  ctx.strokeStyle = '#4a4030';
+  ctx.lineWidth = 0.8;
+  ctx.globalAlpha = 0.35;
+  for (let r = 0; r < numRows; r++) {
+    ctx.beginPath();
+    ctx.moveTo(0, y + r * 13);
+    ctx.lineTo(W, y + r * 13);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Window with warm glow
+function drawWindow(x, y, w, h) {
+  ctx.fillStyle = '#4a2c10';
+  ctx.fillRect(x - 3, y - 3, w + 6, h + 6);
+  ctx.fillStyle = radGrad(x + w / 2, y + h * 0.4, w * 0.7, 'rgba(255,200,80,0.52)', 'rgba(255,140,20,0.08)');
+  ctx.fillRect(x, y, w, h);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(80,40,10,0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x, y + h * 0.45); ctx.lineTo(x + w, y + h * 0.45); ctx.stroke();
+  ctx.restore();
+}
+
+// Wooden door
+function drawDoor(x, y, w, h, col) {
+  col = col || '#5a3018';
+  ctx.fillStyle = col;
+  ctx.fillRect(x, y, w, h);
+  for (let i = 0; i < 3; i++) {
+    ctx.fillStyle = i % 2 ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.04)';
+    ctx.fillRect(x + i * (w / 3), y, w / 3, h);
+  }
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.fillRect(x + 2, y + h * 0.33, w - 4, 4);
+  ctx.fillRect(x + 2, y + h * 0.63, w - 4, 4);
+  ctx.fillStyle = '#c8a030';
+  ctx.beginPath(); ctx.arc(x + w * 0.74, y + h * 0.5, 4, 0, Math.PI * 2); ctx.fill();
+  // arch top
+  ctx.fillStyle = col;
+  ctx.beginPath(); ctx.arc(x + w / 2, y, w / 2, Math.PI, 0); ctx.fill();
+}
+
+// Chimney smoke puffs
+function drawSmoke(x, y) {
+  for (let i = 0; i < 5; i++) {
+    ctx.save();
+    ctx.globalAlpha = 0.1 - i * 0.015;
+    ctx.fillStyle = '#c8c0b0';
+    ctx.beginPath();
+    ctx.arc(x + Math.sin(i * 1.4) * 4, y - i * 11, 5 + i * 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// Vignette overlay
+function drawVignette(strength) {
+  const W = bgc.width, H = bgc.height;
+  strength = strength || 0.35;
+  const g = ctx.createRadialGradient(W/2, H/2, H*0.15, W/2, H/2, H*0.82);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,' + strength + ')');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+// ══════════════════════════════════════════
+//  ROOM: ALDENMERE MARKET SQUARE
+// ══════════════════════════════════════════
+function drawAldenmere() {
+  const W = bgc.width, H = bgc.height;
+
+  // Sky
+  ctx.fillStyle = linGrad(0, '#4a7ab8', H * 0.52, '#dfc898');
+  ctx.fillRect(0, 0, W, H * 0.52);
+
+  // Sun haze + disc
+  const sx = W * 0.76, sy = H * 0.12;
+  ctx.fillStyle = radGrad(sx, sy, H * 0.28, 'rgba(255,235,160,0.3)', 'rgba(0,0,0,0)');
+  ctx.fillRect(0, 0, W, H * 0.52);
+  ctx.fillStyle = radGrad(sx, sy, 20, '#fff8c0', '#f5c840');
+  ctx.beginPath(); ctx.arc(sx, sy, 20, 0, Math.PI * 2); ctx.fill();
+
+  // Distant hills — 3 layers
+  [['#7a9e6a', H*0.44, H*0.11], ['#6a8e58', H*0.46, H*0.09], ['#5a7a48', H*0.49, H*0.07]].forEach(([col, hy, hh]) => {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(0, hy);
+    for (let xi = 0; xi <= W; xi += W / 18)
+      ctx.lineTo(xi, hy - Math.sin(xi * 0.011) * hh - Math.cos(xi * 0.007) * hh * 0.4);
+    ctx.lineTo(W, H * 0.52); ctx.lineTo(0, H * 0.52); ctx.closePath(); ctx.fill();
+  });
+
+  // Ground + cobbles
+  ctx.fillStyle = linGrad(H*0.5, '#8a7848', H, '#5a5030');
+  ctx.fillRect(0, H * 0.5, W, H * 0.5);
+  drawCobbles(H * 0.56, H * 0.44);
+
+  // ── BUILDING 1: small left house ──
+  const B1 = { x: 0, w: W*0.15, y: H*0.2, h: H*0.36 };
+  drawStones(B1.x, B1.y, B1.w, B1.h, '#c8b890', '#8a7a58');
+  ctx.fillStyle = '#7a3818';
+  ctx.beginPath(); ctx.moveTo(-4, B1.y); ctx.lineTo(B1.w/2, B1.y - H*0.1); ctx.lineTo(B1.w+4, B1.y); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#5a2810';
+  ctx.beginPath(); ctx.moveTo(0, B1.y); ctx.lineTo(B1.w/2, B1.y - H*0.1 + 5); ctx.lineTo(B1.w, B1.y); ctx.closePath(); ctx.fill();
+  drawWindow(B1.w*0.12, B1.y + B1.h*0.1, B1.w*0.3, B1.h*0.2);
+  drawWindow(B1.w*0.58, B1.y + B1.h*0.1, B1.w*0.3, B1.h*0.2);
+  drawSmoke(B1.w * 0.5, B1.y - H * 0.08);
+
+  // ── BUILDING 2: The Flour & Crown bakery ──
+  const B2 = { x: W*0.14, w: W*0.22, y: H*0.14, h: H*0.42 };
+  drawStones(B2.x, B2.y, B2.w, B2.h, '#d4c498', '#908070');
+  ctx.fillStyle = '#6a2808'; ctx.fillRect(B2.x - 2, B2.y, B2.w + 4, 8);
+  ctx.fillStyle = '#8a3c18';
+  ctx.beginPath();
+  ctx.moveTo(B2.x-2, B2.y); ctx.lineTo(B2.x+B2.w*0.2, B2.y-H*0.06);
+  ctx.lineTo(B2.x+B2.w*0.5, B2.y-H*0.13); ctx.lineTo(B2.x+B2.w*0.8, B2.y-H*0.06);
+  ctx.lineTo(B2.x+B2.w+2, B2.y); ctx.closePath(); ctx.fill();
+  drawWindow(B2.x+B2.w*0.07, B2.y+B2.h*0.09, B2.w*0.2, B2.h*0.18);
+  drawWindow(B2.x+B2.w*0.38, B2.y+B2.h*0.09, B2.w*0.2, B2.h*0.18);
+  drawWindow(B2.x+B2.w*0.65, B2.y+B2.h*0.09, B2.w*0.2, B2.h*0.18);
+  drawWindow(B2.x+B2.w*0.18, B2.y+B2.h*0.36, B2.w*0.32, B2.h*0.22);
+  drawDoor(B2.x+B2.w*0.34, B2.y+B2.h*0.65, B2.w*0.22, B2.h*0.35, '#4a2010');
+  ctx.fillStyle = '#4a1e08'; ctx.fillRect(B2.x+B2.w*0.1, B2.y+B2.h*0.57, B2.w*0.62, H*0.036);
+  ctx.fillStyle = '#e8c070'; ctx.font = 'bold ' + Math.max(7, W*0.016) + 'px serif';
+  ctx.fillText('THE FLOUR & CROWN', B2.x+B2.w*0.12, B2.y+B2.h*0.57+H*0.025);
+  drawSmoke(B2.x + B2.w * 0.5, B2.y - H * 0.1);
+
+  // ── BUILDING 3: Birra's Books (tall pointed) ──
+  const B3 = { x: W*0.35, w: W*0.18, y: H*0.09, h: H*0.46 };
+  drawStones(B3.x, B3.y, B3.w, B3.h, '#ccc090', '#888060');
+  ctx.fillStyle = '#4a1808';
+  ctx.beginPath(); ctx.moveTo(B3.x-3, B3.y); ctx.lineTo(B3.x+B3.w/2, B3.y-H*0.18); ctx.lineTo(B3.x+B3.w+3, B3.y); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#6a2810';
+  ctx.beginPath(); ctx.moveTo(B3.x, B3.y); ctx.lineTo(B3.x+B3.w/2, B3.y-H*0.17); ctx.lineTo(B3.x+B3.w, B3.y); ctx.closePath(); ctx.fill();
+  // attic arch window
+  ctx.fillStyle = radGrad(B3.x+B3.w/2, B3.y-H*0.09, B3.w*0.2, 'rgba(255,190,60,0.7)', 'rgba(180,100,20,0)');
+  ctx.beginPath(); ctx.arc(B3.x+B3.w/2, B3.y-H*0.09, B3.w*0.13, Math.PI, 0);
+  ctx.rect(B3.x+B3.w*0.37, B3.y-H*0.09, B3.w*0.26, H*0.06); ctx.fill();
+  drawWindow(B3.x+B3.w*0.08, B3.y+B3.h*0.07, B3.w*0.35, B3.h*0.19);
+  drawWindow(B3.x+B3.w*0.56, B3.y+B3.h*0.07, B3.w*0.35, B3.h*0.19);
+  drawWindow(B3.x+B3.w*0.1, B3.y+B3.h*0.36, B3.w*0.72, B3.h*0.22);
+  drawDoor(B3.x+B3.w*0.27, B3.y+B3.h*0.65, B3.w*0.4, B3.h*0.35, '#3a1808');
+  ctx.fillStyle = '#3a1808'; ctx.fillRect(B3.x+B3.w*0.13, B3.y+B3.h*0.54, B3.w*0.68, H*0.037);
+  ctx.fillStyle = '#e8c050'; ctx.font = 'bold ' + Math.max(7, W*0.015) + "px 'Cinzel',serif";
+  ctx.fillText("BIRRA'S BOOKS", B3.x+B3.w*0.15, B3.y+B3.h*0.54+H*0.025);
+  // candle glow in display window
+  ctx.save(); ctx.globalAlpha = 0.16; ctx.fillStyle = '#ffb828';
+  ctx.beginPath(); ctx.ellipse(B3.x+B3.w*0.28, B3.y+B3.h*0.21, B3.w*0.22, B3.h*0.13, 0, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+  drawSmoke(B3.x + B3.w * 0.5, B3.y - H * 0.15);
+
+  // ── BUILDING 4: The Stumbling Ox Inn ──
+  const B4 = { x: W*0.56, w: W*0.24, y: H*0.15, h: H*0.4 };
+  drawStones(B4.x, B4.y, B4.w, B4.h, '#c8b880', '#888058');
+  ctx.fillStyle = '#7a3010'; ctx.fillRect(B4.x-3, B4.y-4, B4.w+6, 10);
+  ctx.fillStyle = '#9a4820';
+  ctx.beginPath();
+  ctx.moveTo(B4.x-3, B4.y); ctx.lineTo(B4.x+B4.w*0.25, B4.y-H*0.1);
+  ctx.lineTo(B4.x+B4.w*0.5, B4.y-H*0.12); ctx.lineTo(B4.x+B4.w*0.75, B4.y-H*0.1);
+  ctx.lineTo(B4.x+B4.w+3, B4.y); ctx.closePath(); ctx.fill();
+  drawWindow(B4.x+B4.w*0.05, B4.y+B4.h*0.08, B4.w*0.22, B4.h*0.18);
+  drawWindow(B4.x+B4.w*0.36, B4.y+B4.h*0.08, B4.w*0.22, B4.h*0.18);
+  drawWindow(B4.x+B4.w*0.67, B4.y+B4.h*0.08, B4.w*0.22, B4.h*0.18);
+  drawWindow(B4.x+B4.w*0.05, B4.y+B4.h*0.37, B4.w*0.38, B4.h*0.21);
+  drawWindow(B4.x+B4.w*0.54, B4.y+B4.h*0.37, B4.w*0.38, B4.h*0.21);
+  drawDoor(B4.x+B4.w*0.36, B4.y+B4.h*0.65, B4.w*0.25, B4.h*0.35, '#5a2818');
+  ctx.fillStyle = '#5a2808'; ctx.fillRect(B4.x+B4.w*0.06, B4.y+B4.h*0.55, B4.w*0.82, H*0.04);
+  ctx.save(); ctx.strokeStyle = '#3a1808'; ctx.lineWidth = 1;
+  ctx.strokeRect(B4.x+B4.w*0.065, B4.y+B4.h*0.553, B4.w*0.81, H*0.037); ctx.restore();
+  ctx.fillStyle = '#e8c050'; ctx.font = 'bold ' + Math.max(7, W*0.014) + "px 'Cinzel',serif";
+  ctx.fillText('THE STUMBLING OX', B4.x+B4.w*0.08, B4.y+B4.h*0.55+H*0.027);
+  drawSmoke(B4.x + B4.w*0.25, B4.y - H*0.09);
+  drawSmoke(B4.x + B4.w*0.78, B4.y - H*0.1);
+
+  // ── BUILDING 5: far right house ──
+  const B5 = { x: W*0.82, w: W*0.18, y: H*0.2, h: H*0.35 };
+  drawStones(B5.x, B5.y, B5.w, B5.h, '#c4b07a', '#887858');
+  ctx.fillStyle = '#6a3010';
+  ctx.beginPath(); ctx.moveTo(B5.x-2, B5.y); ctx.lineTo(B5.x+B5.w/2, B5.y-H*0.1); ctx.lineTo(B5.x+B5.w+2, B5.y); ctx.closePath(); ctx.fill();
+  drawWindow(B5.x+B5.w*0.1, B5.y+B5.h*0.1, B5.w*0.35, B5.h*0.2);
+  drawWindow(B5.x+B5.w*0.55, B5.y+B5.h*0.1, B5.w*0.35, B5.h*0.2);
+
+  // ── WELL ──
+  const wx = W*0.465, wy = H*0.61;
+  ctx.fillStyle = '#888070';
+  ctx.beginPath(); ctx.ellipse(wx, wy+8, W*0.04, 8, 0, 0, Math.PI*2); ctx.fill();
+  drawStones(wx - W*0.042, wy - H*0.07, W*0.084, H*0.072, '#a09070', '#706050');
+  ctx.fillStyle = '#3a2808'; ctx.fillRect(wx-W*0.052, wy-H*0.085, W*0.104, 5);
+  ctx.fillStyle = '#4a2008';
+  ctx.beginPath(); ctx.moveTo(wx-W*0.06, wy-H*0.08); ctx.lineTo(wx, wy-H*0.14); ctx.lineTo(wx+W*0.06, wy-H*0.08); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.strokeStyle = '#8a7040'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(wx, wy-H*0.09); ctx.lineTo(wx, wy-H*0.01); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = '#5a3818'; ctx.fillRect(wx-5, wy-H*0.01, 11, 9);
+
+  // ── MARKET STALL ──
+  ctx.fillStyle = '#c03010';
+  ctx.beginPath(); ctx.moveTo(W*0.03,H*0.62); ctx.lineTo(W*0.2,H*0.62); ctx.lineTo(W*0.22,H*0.66); ctx.lineTo(W*0.01,H*0.66); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = '#fff';
+  for (let i = 0; i < 5; i++) ctx.fillRect(W*0.03+i*W*0.034, H*0.62, W*0.016, H*0.04);
+  ctx.restore();
+  ctx.fillStyle = '#6a4820'; ctx.fillRect(W*0.03, H*0.66, W*0.17, H*0.026);
+  ['#c84020','#e8a020','#40a840','#c06830'].forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(W*0.05+i*W*0.036, H*0.674, W*0.013, 0, Math.PI*2); ctx.fill();
+    ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(W*0.047+i*W*0.036, H*0.671, W*0.005, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  });
+  // Merchant body + head
+  ctx.fillStyle = '#7a4820'; ctx.fillRect(W*0.09, H*0.66, W*0.038, H*0.1);
+  ctx.fillStyle = '#d4b080';
+  ctx.beginPath(); ctx.arc(W*0.109, H*0.647, W*0.022, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#3a2010'; ctx.fillRect(W*0.09, H*0.63, W*0.038, H*0.014);
+  ctx.fillRect(W*0.086, H*0.63, W*0.046, H*0.006);
+  // moustache
+  ctx.fillStyle = '#6a4020';
+  ctx.beginPath(); ctx.ellipse(W*0.104, H*0.65, W*0.01, H*0.004, -0.3, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(W*0.116, H*0.65, W*0.01, H*0.004, 0.3, 0, Math.PI*2); ctx.fill();
+
+  // ── TREES ──
+  ctx.fillStyle = '#5a3818'; ctx.fillRect(W*0.298, H*0.38, 8, H*0.22);
+  drawFoliage(W*0.302, H*0.35, W*0.065, H*0.1, ['#2a6020','#3a7828','#4a8a38','#224018'], 4);
+  ctx.fillStyle = '#5a3818'; ctx.fillRect(W*0.718, H*0.36, 8, H*0.22);
+  drawFoliage(W*0.722, H*0.32, W*0.072, H*0.115, ['#287020','#387828','#488838','#205018'], 4);
+
+  // Ivy on inn
+  for (let i = 0; i < 7; i++) {
+    ctx.fillStyle = ['#2a6020','#387028','#306020'][i % 3];
+    ctx.beginPath();
+    ctx.ellipse(B4.x+W*0.038+i*W*0.028, B4.y+B4.h*0.03+Math.sin(i)*H*0.02, W*0.012, H*0.018, 0.3, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  // RAT
+  if (!G.flags.rat_gone) {
+    ctx.font = '16px serif'; ctx.fillText('🐀', W*0.462, H*0.695);
+  }
+
+  // ground shadow under buildings
+  ctx.fillStyle = 'rgba(0,0,0,0.13)'; ctx.fillRect(0, H*0.52, W, H*0.05);
+  drawVignette(0.32);
+
+  // distant birds
+  ctx.save(); ctx.strokeStyle = 'rgba(30,20,10,0.5)'; ctx.lineWidth = 0.8;
+  [[W*0.26,H*0.08],[W*0.29,H*0.075],[W*0.63,H*0.1],[W*0.66,H*0.094]].forEach(([bx,by]) => {
+    ctx.beginPath(); ctx.moveTo(bx,by); ctx.quadraticCurveTo(bx+6,by-4,bx+13,by);
+    ctx.moveTo(bx+13,by); ctx.quadraticCurveTo(bx+19,by-4,bx+26,by); ctx.stroke();
+  });
+  ctx.restore();
+}
+
+// ══════════════════════════════════════════
+//  ROOM: BIRRA'S BOOKSHOP
+// ══════════════════════════════════════════
+function drawBirraShop() {
+  const W = bgc.width, H = bgc.height;
+
+  // Dark warm base
+  ctx.fillStyle = '#180c04'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = radGrad(W*0.58, H*0.38, H*0.6, 'rgba(255,155,38,0.2)', 'rgba(0,0,0,0)');
+  ctx.fillRect(0, 0, W, H);
+
+  // Back wall
+  ctx.fillStyle = linGrad(0, '#3a2410', H*0.72, '#271508');
+  ctx.fillRect(0, 0, W, H*0.72);
+  ditherFill(0, 0, W, H*0.72, '#000', 0.05);
+
+  // Wooden floor planks
+  for (let i = 0; i < 7; i++) {
+    const pw = W / 7;
+    ctx.fillStyle = ['#4a2e10','#402808','#462c0e'][i % 3];
+    ctx.fillRect(i * pw, H*0.72, pw, H*0.28);
+    ctx.save(); ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(i*pw, H*0.72); ctx.lineTo(i*pw, H); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.04; ctx.fillStyle = '#ffbe50'; ctx.fillRect(i*pw, H*0.72, pw, 3); ctx.restore();
+  }
+  for (let r = 0; r < 4; r++) {
+    ctx.save(); ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, H*0.72+r*H*0.07); ctx.lineTo(W, H*0.72+r*H*0.07); ctx.stroke(); ctx.restore();
+  }
+
+  // Shelf helper function (local scope safe)
+  function drawShelf(sx, sy, sw, sh, rows) {
+    ctx.fillStyle = '#3a1e08'; ctx.fillRect(sx, sy, sw, sh);
+    ctx.fillStyle = '#2a1205'; ctx.fillRect(sx, sy, sw, 4);
+    for (let r = 0; r < rows; r++) {
+      const ry = sy + (r + 1) * (sh / (rows + 1));
+      ctx.fillStyle = '#4a2810'; ctx.fillRect(sx, ry - 3, sw, 6);
+      ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(sx, ry + 3, sw, 3);
+      let bkx = sx + 4;
+      const bkCols = ['#8b0000','#00448b','#2d5a2d','#6b4c00','#4a0080','#8b5e00','#1a4a6a','#6a1a1a','#006060','#604000'];
+      while (bkx < sx + sw - 8) {
+        const bkw = 6 + Math.sin(bkx * 0.4) * 2.2 | 0;
+        const bkh = sh / (rows + 1) - 10;
+        ctx.fillStyle = bkCols[Math.floor(bkx / 8) % bkCols.length];
+        ctx.fillRect(bkx, ry - bkh - 3, bkw, bkh);
+        ctx.save(); ctx.globalAlpha = 0.07; ctx.fillStyle = '#fff';
+        ctx.fillRect(bkx+1, ry-bkh+4, bkw-2, 2); ctx.restore();
+        bkx += bkw + 1;
+      }
+    }
+    // side shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(sx + sw, sy, 8, sh);
+  }
+
+  drawShelf(0, H*0.12, W*0.22, H*0.58, 5);
+  drawShelf(W*0.68, H*0.12, W*0.32, H*0.58, 5);
+  // left shelf inner shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(W*0.68-8, H*0.12, 8, H*0.58);
+
+  // Counter
+  ctx.fillStyle = '#3a1e08'; ctx.fillRect(W*0.24, H*0.63, W*0.35, H*0.1);
+  ctx.fillStyle = '#2a1205'; ctx.fillRect(W*0.24, H*0.63, W*0.35, 5);
+
+  // Void book on counter
+  ctx.fillStyle = '#7a0000'; ctx.fillRect(W*0.27, H*0.56, W*0.07, H*0.08);
+  ctx.fillStyle = '#5a0000'; ctx.fillRect(W*0.27, H*0.56, W*0.07, 4);
+  ctx.fillStyle = '#e0c870'; ctx.font = Math.max(5, W*0.011) + 'px serif';
+  ctx.fillText('ON THE VOID', W*0.272, H*0.578);
+
+  // Cheese
+  ctx.fillStyle = '#d4a830';
+  ctx.beginPath(); ctx.ellipse(W*0.41, H*0.61, W*0.027, H*0.021, -0.2, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#b88820';
+  ctx.beginPath(); ctx.ellipse(W*0.41, H*0.61, W*0.027, H*0.021, -0.2, 0, Math.PI); ctx.fill();
+
+  // Map roll
+  ctx.fillStyle = '#c8b070'; ctx.fillRect(W*0.49, H*0.565, W*0.055, H*0.065);
+  ctx.fillStyle = '#a09050';
+  ctx.fillRect(W*0.49, H*0.565, W*0.055, 4);
+  ctx.fillRect(W*0.49, H*0.625, W*0.055, 4);
+  ctx.fillStyle = '#8a7040'; ctx.fillRect(W*0.508, H*0.565, W*0.014, H*0.065);
+
+  // ── BIRRA CHARACTER ──
+  const bx = W*0.52, by = H*0.54;
+  // robe
+  ctx.fillStyle = '#283858';
+  ctx.beginPath(); ctx.moveTo(bx-W*0.042, by+H*0.18); ctx.lineTo(bx-W*0.06, by); ctx.lineTo(bx+W*0.06, by); ctx.lineTo(bx+W*0.042, by+H*0.18); ctx.closePath(); ctx.fill();
+  // head + skin
+  ctx.fillStyle = '#d4a878';
+  ctx.beginPath(); ctx.arc(bx, by-H*0.04, W*0.033, 0, Math.PI*2); ctx.fill();
+  // grey hair bun
+  ctx.fillStyle = '#909090';
+  ctx.beginPath(); ctx.arc(bx, by-H*0.062, W*0.028, 0.6, 2.5); ctx.fill();
+  ctx.fillRect(bx-W*0.028, by-H*0.062, W*0.056, H*0.02);
+  ctx.fillStyle = '#808080';
+  ctx.beginPath(); ctx.arc(bx+W*0.02, by-H*0.072, W*0.014, 0, Math.PI*2); ctx.fill();
+  // spectacles
+  ctx.save(); ctx.strokeStyle = '#6a5030'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(bx-W*0.016, by-H*0.038, W*0.013, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(bx+W*0.016, by-H*0.038, W*0.013, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx-W*0.003, by-H*0.038); ctx.lineTo(bx+W*0.003, by-H*0.038); ctx.stroke();
+  ctx.restore();
+  // book in hands
+  ctx.fillStyle = '#8b0000'; ctx.fillRect(bx-W*0.042, by+H*0.045, W*0.055, H*0.05);
+  // ink stains
+  ctx.save(); ctx.globalAlpha = 0.38; ctx.fillStyle = '#141450';
+  ctx.beginPath(); ctx.arc(bx-W*0.03, by+H*0.06, W*0.008, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(bx+W*0.035, by+H*0.08, W*0.006, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  // ── CANDLE ──
+  const candX = W*0.74, candY = H*0.595;
+  ctx.fillStyle = '#e8d8b0'; ctx.fillRect(candX-3, candY-H*0.055, 6, H*0.056);
+  // flame
+  ctx.fillStyle = radGrad(candX, candY-H*0.06, H*0.028, '#ffe880', 'rgba(255,120,20,0)');
+  ctx.beginPath(); ctx.ellipse(candX, candY-H*0.065, W*0.009, H*0.026, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fff4c0';
+  ctx.beginPath(); ctx.ellipse(candX, candY-H*0.072, W*0.004, H*0.011, 0, 0, Math.PI*2); ctx.fill();
+  // glow halo
+  ctx.save(); ctx.globalAlpha = 0.13;
+  ctx.fillStyle = radGrad(candX, candY-H*0.065, H*0.18, '#ffa028', 'rgba(0,0,0,0)');
+  ctx.fillRect(candX-H*0.18, candY-H*0.25, H*0.36, H*0.36);
+  ctx.restore();
+
+  // Back door
+  ctx.fillStyle = '#2a1008'; ctx.fillRect(W*0.01, H*0.23, W*0.07, H*0.34);
+  drawDoor(W*0.015, H*0.25, W*0.058, H*0.31, '#3a1a08');
+
+  // Vignette
+  drawVignette(0.52);
+}
+
+// ══════════════════════════════════════════
+//  ROOM: MIREFEN SWAMP EDGE
+// ══════════════════════════════════════════
+function drawMirefenSwamp() {
+  const W = bgc.width, H = bgc.height;
+
+  // Night sky
+  ctx.fillStyle = linGrad(0, '#121c10', H*0.48, '#2a3c20');
+  ctx.fillRect(0, 0, W, H*0.48);
+
+  // Moon
+  ctx.fillStyle = 'rgba(215,225,195,0.88)';
+  ctx.beginPath(); ctx.arc(W*0.82, H*0.1, W*0.03, 0, Math.PI*2); ctx.fill();
+  ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = 'rgba(180,200,155,1)';
+  ctx.beginPath(); ctx.arc(W*0.82, H*0.1, W*0.052, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.1; ctx.fillStyle = 'rgba(160,180,135,1)';
+  ctx.beginPath(); ctx.arc(W*0.82, H*0.1, W*0.078, 0, Math.PI*2); ctx.fill(); ctx.restore();
+
+  // Stars
+  [[W*0.15,H*0.06],[W*0.3,H*0.04],[W*0.45,H*0.08],[W*0.55,H*0.03],[W*0.68,H*0.07],[W*0.18,H*0.13],[W*0.4,H*0.13],[W*0.72,H*0.14]].forEach(([sx,sy]) => {
+    ctx.fillStyle = 'rgba(200,220,180,0.7)';
+    ctx.beginPath(); ctx.arc(sx, sy, 1.2, 0, Math.PI*2); ctx.fill();
+  });
+
+  // Fog wisps in sky
+  [0.1, 0.3, 0.55, 0.8].forEach(fx => {
+    ctx.save(); ctx.globalAlpha = 0.06; ctx.fillStyle = '#96b98c';
+    ctx.beginPath(); ctx.ellipse(fx*W, H*0.42, W*0.18, H*0.04, 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  });
+
+  // Black water
+  ctx.fillStyle = linGrad(H*0.45, '#162414', H, '#08100a');
+  ctx.fillRect(0, H*0.45, W, H*0.55);
+  // water shimmer lines
+  ctx.save(); ctx.strokeStyle = 'rgba(100,160,100,0.1)'; ctx.lineWidth = 1;
+  for (let i = 0; i < 6; i++) {
+    const wy = H*(0.52+i*0.04), xs = Math.sin(i)*W*0.1;
+    ctx.beginPath(); ctx.moveTo(xs, wy); ctx.quadraticCurveTo(W*0.3+xs, wy+H*0.01, W*0.6+xs, wy); ctx.stroke();
+  }
+  ctx.restore();
+  // Moon reflection
+  ctx.save(); ctx.globalAlpha = 0.07; ctx.fillStyle = '#c8dcaa';
+  ctx.beginPath(); ctx.ellipse(W*0.82, H*0.74, W*0.022, H*0.1, 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
+
+  // Mud banks
+  ctx.fillStyle = linGrad(H*0.44, '#281c0c', H*0.72, '#1a1006');
+  ctx.beginPath(); ctx.moveTo(0,H*0.44); ctx.lineTo(W*0.33,H*0.44); ctx.lineTo(W*0.29,H*0.52); ctx.lineTo(0,H*0.56); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W,H*0.44); ctx.lineTo(W*0.67,H*0.44); ctx.lineTo(W*0.71,H*0.52); ctx.lineTo(W,H*0.56); ctx.closePath(); ctx.fill();
+
+  // Centre mud path
+  ctx.fillStyle = '#201605';
+  ctx.beginPath();
+  ctx.moveTo(W*0.31,H*0.44); ctx.lineTo(W*0.69,H*0.44); ctx.lineTo(W*0.64,H*0.58);
+  ctx.lineTo(W*0.54,H*0.72); ctx.lineTo(W*0.46,H*0.72); ctx.lineTo(W*0.36,H*0.58);
+  ctx.closePath(); ctx.fill();
+  ditherFill(W*0.31, H*0.44, W*0.38, H*0.28, '#000', 0.07);
+  // footprints
+  ctx.save(); ctx.globalAlpha = 0.28; ctx.fillStyle = '#000';
+  [[W*0.44,H*0.63],[W*0.49,H*0.67],[W*0.52,H*0.63],[W*0.47,H*0.59]].forEach(([fx,fy]) => {
+    ctx.beginPath(); ctx.ellipse(fx, fy, 3.5, 6, 0.3, 0, Math.PI*2); ctx.fill();
+  }); ctx.restore();
+
+  // Swamp trees with hanging moss
+  [[W*0.04,H*0.38,W*0.07,H*0.15],[W*0.13,H*0.34,W*0.09,H*0.18],[W*0.01,H*0.42,W*0.055,H*0.1],[W*0.87,H*0.36,W*0.08,H*0.16],[W*0.96,H*0.42,W*0.055,H*0.1]].forEach(([tx,ty,rx,ry]) => {
+    ctx.fillStyle = '#1a2410'; ctx.fillRect(tx-5, ty, 10, H-ty);
+    drawFoliage(tx, ty, rx, ry, ['#182c0e','#223516','#1c3014','#142208'], 5);
+    // moss strands
+    ctx.save(); ctx.strokeStyle = 'rgba(50,80,35,0.45)'; ctx.lineWidth = 1.5;
+    for (let m = 0; m < 5; m++) {
+      const mx = tx - rx*0.55 + m*rx*0.26;
+      const dl = H*0.04 + Math.sin(m*2)*H*0.015;
+      ctx.beginPath(); ctx.moveTo(mx, ty+ry*0.4); ctx.quadraticCurveTo(mx+3, ty+ry*0.4+dl*0.5, mx+1, ty+ry*0.4+dl); ctx.stroke();
+    }
+    ctx.restore();
+  });
+
+  // Dead bare tree
+  ctx.save(); ctx.strokeStyle = '#242018'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(W*0.58, H*0.44); ctx.lineTo(W*0.58, H*0.22); ctx.stroke();
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(W*0.58, H*0.29); ctx.lineTo(W*0.66, H*0.25); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W*0.58, H*0.26); ctx.lineTo(W*0.51, H*0.23); ctx.stroke();
+  ctx.restore();
+
+  // Lily pads
+  [[W*0.08,H*0.63,12],[W*0.15,H*0.69,14],[W*0.09,H*0.74,10],[W*0.77,H*0.66,11],[W*0.88,H*0.71,13]].forEach(([lx,ly,lr]) => {
+    ctx.fillStyle = '#2d5820';
+    ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI*2); ctx.fill();
+    ctx.save(); ctx.strokeStyle = 'rgba(0,0,0,0.2)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(lx+lr*0.7, ly-lr*0.5); ctx.stroke(); ctx.restore();
+    if (lr > 12) {
+      ctx.fillStyle = '#e8c0d0';
+      ctx.beginPath(); ctx.arc(lx, ly, 3, 0, Math.PI*2); ctx.fill();
+    }
+  });
+
+  // Will-o-wisp
+  const wispX = W*0.72, wispY = H*0.3;
+  [0.16, 0.1, 0.06].forEach((alpha, i) => {
+    ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = '#a0ffb4';
+    ctx.beginPath(); ctx.arc(wispX, wispY, (i+1)*18, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  });
+  ctx.fillStyle = 'rgba(200,255,210,0.88)';
+  ctx.beginPath(); ctx.arc(wispX, wispY, 5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(wispX-1.5, wispY-1.5, 2, 0, Math.PI*2); ctx.fill();
+
+  // Warning sign
+  const sgX = W*0.2, sgY = H*0.47;
+  ctx.fillStyle = '#3e2a14'; ctx.fillRect(sgX-3, sgY, 6, H*0.18);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(sgX-W*0.06+3, sgY-H*0.055+3, W*0.12, H*0.07);
+  ctx.fillStyle = '#604020'; ctx.fillRect(sgX-W*0.06, sgY-H*0.058, W*0.12, H*0.07);
+  ctx.save(); ctx.strokeStyle = '#3a1e08'; ctx.lineWidth = 1.5;
+  ctx.strokeRect(sgX-W*0.058+2, sgY-H*0.055+2, W*0.116-4, H*0.066-4); ctx.restore();
+  ctx.fillStyle = '#d08030'; ctx.font = 'bold ' + Math.max(10, W*0.022) + 'px serif';
+  ctx.fillText('⚠', sgX-W*0.015, sgY-H*0.01);
+
+  // Foreground fog
+  ctx.fillStyle = linGrad(H*0.76, 'rgba(20,35,18,0)', H, 'rgba(15,28,14,0.65)');
+  ctx.fillRect(0, H*0.76, W, H*0.24);
+  [0.12,0.38,0.62,0.86].forEach(fx => {
+    ctx.save(); ctx.globalAlpha = 0.05; ctx.fillStyle = '#82aa78';
+    ctx.beginPath(); ctx.ellipse(fx*W, H*0.52, W*0.14, H*0.038, 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  });
+
+  drawVignette(0.62);
+}
+
+// ══════════════════════════════════════════
+//  HERO SPRITE (pixel art)
+// ══════════════════════════════════════════
+const heroc = document.getElementById('heroc');
+const hctx  = heroc.getContext('2d');
+hctx.imageSmoothingEnabled = false;
+
+(function drawHeroSprite() {
+  hctx.clearRect(0, 0, 28, 48);
+  hctx.fillStyle = '#6a2810'; hctx.fillRect(6,16,16,26);
+  hctx.fillStyle = '#5a2008'; hctx.fillRect(8,18,12,22);
+  hctx.fillStyle = '#486090'; hctx.fillRect(9,14,10,14);
+  hctx.fillStyle = '#8a6020'; hctx.fillRect(8,24,12,3);
+  hctx.fillStyle = '#c8a040'; hctx.fillRect(12,24,4,3);
+  hctx.fillStyle = '#486090'; hctx.fillRect(6,14,4,10); hctx.fillRect(18,14,4,10);
+  hctx.fillStyle = '#d4a878'; hctx.fillRect(6,23,4,4); hctx.fillRect(18,23,4,4);
+  hctx.fillStyle = '#3a2010'; hctx.fillRect(9,28,5,14); hctx.fillRect(14,28,5,14);
+  hctx.fillStyle = '#2a1408'; hctx.fillRect(8,38,6,6); hctx.fillRect(13,38,6,6);
+  hctx.fillStyle = '#3a2010'; hctx.fillRect(14,43,5,3);
+  hctx.fillStyle = '#d4a878'; hctx.fillRect(12,10,4,5); hctx.fillRect(8,2,12,12);
+  hctx.fillStyle = '#3a2008'; hctx.fillRect(8,2,12,5); hctx.fillRect(7,3,3,7);
+  hctx.fillStyle = '#1a1008'; hctx.fillRect(11,7,2,2); hctx.fillRect(15,7,2,2);
+  hctx.fillStyle = 'rgba(0,0,0,0.12)'; hctx.fillRect(8,12,12,2);
+  hctx.fillStyle = '#c8a030'; hctx.fillRect(20,18,2,6);
+  hctx.fillStyle = '#8a6828'; hctx.fillRect(19,20,4,2);
+})();
+
+// ══════════════════════════════════════════
+//  GAME STATE
+// ══════════════════════════════════════════
+const G = { room: 'ald', inv: [], flags: {}, sel: null };
+let activeHS  = null;
+let narrLines = [], narrPos = 0, narrCb = null;
+
+// ── ROOMS ────────────────────────────────
+const ROOMS = {
+  ald: {
+    name: 'ALDENMERE · MARKET SQUARE',
+    loc:  'ALDENMERE',
+    draw: drawAldenmere,
+    entry: [
+      "The market square of Aldenmere bustles with the particular energy of people who have somewhere to be and no idea how to get there.",
+      "Aldric arrived this morning with a worn map, an empty purse, and the nagging certainty that someone had stolen his kingdom while he wasn't looking."
+    ],
+    hs: [
+      { id:'well', lbl:'The Old Well', x:0.42, y:0.55, w:0.1, h:0.16,
+        look: "An ancient stone well at the heart of the square. Someone has tied a note to the bucket.",
+        take: "The bucket is firmly attached. Aldric considers his dignity.",
+        use:  "Aldric peers in. His reflection stares back, equally at a loss. Something rattles deep below." },
+      { id:'merchant', lbl:'Merchant Hamble', x:0.03, y:0.52, w:0.13, h:0.2,
+        look: "A round man with a magnificent moustache. He tends his stall with the pride of someone who has never once doubted his beetles.",
+        talk: 'hamble' },
+      { id:'bookshop', lbl:"Birra's Books", x:0.35, y:0.09, w:0.18, h:0.47,
+        look: "A narrow shopfront crammed floor to ceiling with books. A candle burns in the window at all hours.",
+        use:  function(){ goRoom('bir'); },
+        act:  function(){ goRoom('bir'); } },
+      { id:'inn', lbl:'The Stumbling Ox', x:0.56, y:0.15, w:0.24, h:0.46,
+        look: "A substantial inn with three chimneys and a sign depicting an ox in considerable distress.",
+        use:  "Not yet. There's work to be done first." },
+      { id:'rat', lbl:'A Suspicious Rat', x:0.44, y:0.64, w:0.09, h:0.1,
+        look: "An unusually large rat in the exact centre of the square, watching Aldric with professional detachment.",
+        take: "The rat examines Aldric's hand. Then Aldric. It does not move.",
+        use:  function() {
+          if (G.inv.find(i => i.id === 'cheese')) {
+            G.flags.rat_gone = 1; removeHS('rat');
+            addItem({ id:'rat_pal', icon:'🐀', name:'Rat Companion', desc:"The rat has adopted Aldric entirely without being asked. It rides his shoulder with authority." });
+            showNarr(["Aldric sets down the cheese. The rat approaches, sniffs once, and climbs directly onto his shoulder.", "This, Aldric reflects, is almost certainly not how legends are supposed to begin."]);
+          } else {
+            showNarr(["The rat requires something. Aldric suspects it's cheese, but has nothing to offer."]);
+          }
+        }
+      }
+    ],
+    exits: [
+      { lbl: '→ Road to Mirefen Swamp', css: 'left:1%;top:50%', room: 'mir' },
+      { lbl: '→ Enter Birra\'s Books',  css: 'left:36%;bottom:4%', room: 'bir' }
+    ],
+    dlgs: {
+      hamble: { npc: 'Merchant Hamble', lines: [
+        { t: "What are you selling?", r: "'Rope, cloth, dried meat, and these beetles — don't ask what they're for, I never do.' He adjusts his moustache. 'Finest goods in Aldenmere.'" },
+        { t: "Heard anything unusual?", r: "He leans in. 'Half my customers today are asking about the Mirefen road. Something's stirring in the swamp. The frogs are moving their stash, if you ask me.'" },
+        { t: "Goodbye", r: "'Safe travels. And watch the well at night — something rattles in it.'", exit: true }
+      ]}
+    }
+  },
+
+  bir: {
+    name: "ALDENMERE · BIRRA'S BOOKS",
+    loc:  "BIRRA'S BOOKS",
+    draw: drawBirraShop,
+    entry: [
+      "The shop is warmer than the outside world, and smells of old paper, candle wax, and something that is probably cinnamon.",
+      "Birra the Bookseller looks up from her ledger without surprise. 'Lost?' she says. It is not a question."
+    ],
+    hs: [
+      { id:'birra_npc', lbl:'Birra the Bookseller', x:0.46, y:0.3, w:0.18, h:0.38,
+        look: "A woman in her sixties, ink up to both elbows, with the eyes of someone who has read everything and forgiven very little.",
+        talk: 'birra' },
+      { id:'void_book', lbl:'A Very Large Book', x:0.06, y:0.54, w:0.13, h:0.18,
+        look: "The spine reads: 'On the Stations of the Void: A Speculative History.' Aldric files this under Things That Are Probably Irrelevant.",
+        take: "Birra's left eye twitches. Aldric returns the book." },
+      { id:'cheese_item', lbl:'Something Round on a Shelf', x:0.37, y:0.58, w:0.1, h:0.11,
+        look: "A small wheel of aged cheese sitting on a bookshelf. This raises questions that Aldric decides not to ask.",
+        take: function() {
+          if (!G.inv.find(i => i.id === 'cheese')) {
+            addItem({ id:'cheese', icon:'🧀', name:'Cheese Wheel', desc:"A wheel of aged cheese from Birra's shelf. Useful, probably." });
+            showNarr(["Aldric takes the cheese. Birra says nothing. This seems wise."]);
+          } else { showNarr(["One cheese is sufficient."]); }
+        },
+        use: function() {
+          if (!G.inv.find(i => i.id === 'cheese')) {
+            addItem({ id:'cheese', icon:'🧀', name:'Cheese Wheel', desc:"A wheel of aged cheese from Birra's shelf. Useful, probably." });
+            showNarr(["Aldric pockets the cheese. Birra doesn't look up."]);
+          } else { showNarr(["One cheese is sufficient."]); }
+        }
+      },
+      { id:'map_roll', lbl:'Rolled Map', x:0.49, y:0.56, w:0.1, h:0.12,
+        look: "A rolled map with annotations in Birra's small, alarming handwriting.",
+        take: function() {
+          if (!G.inv.find(i => i.id === 'map')) {
+            addItem({ id:'map', icon:'🗺️', name:'Map of the Lands', desc:"All seven regions marked. Birra has written 'HERE BE MORDECANN' over Duskhollow in red ink." });
+            showNarr(["Birra slides the map across the counter without looking up. 'Don't spill anything on it.'", "'Is it the only copy?' Aldric asks.", "'Of that particular shade of brown, yes.'"]);
+          } else { showNarr(["Aldric already has the map."]); }
+        },
+        use: function() {
+          if (!G.inv.find(i => i.id === 'map')) {
+            addItem({ id:'map', icon:'🗺️', name:'Map of the Lands', desc:"All seven regions marked. Birra has written 'HERE BE MORDECANN' over Duskhollow in red ink." });
+            showNarr(["Birra passes the map over without a word."]);
+          } else { showNarr(["Aldric has it already."]); }
+        }
+      },
+      { id:'backdoor', lbl:'← Door to Market Square', x:0.01, y:0.25, w:0.08, h:0.36,
+        look: "The door back to the market square. Thin daylight leaks through the cracks.",
+        use: function(){ goRoom('ald'); },
+        act: function(){ goRoom('ald'); } }
+    ],
+    exits: [
+      { lbl: '← Market Square', css: 'left:1%;top:38%', room: 'ald' }
+    ],
+    dlgs: {
+      birra: { npc: 'Birra the Bookseller', lines: [
+        { t: "Ask about the stolen kingdom", r: "'Thornwall? Mordecann took it three weeks ago. He's in Duskhollow Castle now, at the top of Cindermount Peaks.' She turns a page. 'You'll need the three relics to breach his wards.'", flags: { q:1 } },
+        { t: "Where are the relics?",       r: "'Relic of Tides is in Mirefen Swamp. Relic of Flame is in Kharrath Desert. Relic of Growth is in the Enchanted Weald, unless it's Seacliff. I wrote it down somewhere.' She gestures at ten thousand books.", req: 'q' },
+        { t: "Ask about the star chart",    r: "Birra goes completely still. 'Where did you hear that phrase?' She seems to make a decision. 'Go to Kharrath. Find Korath Sandwalker. His grandfather mapped things above the sky. Most assumed he was mad.'", req: 'q' },
+        { t: "Goodbye", r: "'Don't die,' says Birra. 'I have a book on special order for you.' She does not elaborate.", exit: true }
+      ]}
+    }
+  },
+
+  mir: {
+    name: 'MIREFEN SWAMP · EDGE',
+    loc:  'MIREFEN SWAMP',
+    draw: drawMirefenSwamp,
+    entry: [
+      "The edge of Mirefen Swamp smells of things that used to be alive and are now contributing to the ecosystem in a more passive capacity.",
+      "A will-o-wisp bobs in the fog to the east. Somewhere under the black water, something large and unhurried adjusts its position."
+    ],
+    hs: [
+      { id:'wisp', lbl:'Will-o-Wisp', x:0.66, y:0.22, w:0.14, h:0.2,
+        look: "A cold green light hovering in the fog. It pulses deliberately: three times, pause, twice, pause, five times. Aldric suspects this is not random.",
+        talk: "The wisp doesn't reply verbally. It does pulse more brightly when Aldric says the word 'passage.' He tries several other words. They don't work.",
+        use:  "The wisp drifts just out of reach. This is what wisps do." },
+      { id:'lily_pads', lbl:'Lily Pads', x:0.04, y:0.59, w:0.2, h:0.2,
+        look: "Lily pads arranged on the water. Three close together, a gap, then two, then five spread wide. The same pattern as the wisp's pulses.",
+        use:  function() {
+          if (!G.inv.find(i => i.id === 'lily_sketch')) {
+            G.flags.lily = 1;
+            addItem({ id:'lily_sketch', icon:'📄', name:'Lily Sketch', desc:"A sketch of the lily pad arrangement. Three, two, five. The same rhythm as the will-o-wisp." });
+            showNarr(["Aldric sketches the lily pad positions carefully. He has the feeling this pattern will matter. He is correct."]);
+          } else { showNarr(["Aldric has already sketched the pattern."]); }
+        }
+      },
+      { id:'warning_sign', lbl:'Carved Warning Sign', x:0.14, y:0.46, w:0.14, h:0.16,
+        look: "A sign in Frog-script. Aldric can't read Frog-script. The skull pictogram requires no translation.",
+        push: "The sign rocks on its post. The skull looks more threatening in motion." },
+      { id:'deep_path', lbl:'Path Into the Swamp', x:0.36, y:0.44, w:0.28, h:0.3,
+        look: "A muddy path winding into the fog. It smells of secrets and considerably more mud.",
+        use:  function() {
+          showNarr([
+            "Aldric steps onto the deeper path into Mirefen — further than this demo goes.",
+            "In the full game: the frog village, the witch's cottage, the buried chest puzzle, and one very accidental trip to space if the wrong ingredient meets the right cauldron.",
+            "Tap to return to Aldenmere."
+          ], function(){ goRoom('ald'); });
+        }
+      }
+    ],
+    exits: [
+      { lbl: '← Back to Aldenmere', css: 'right:1%;top:50%', room: 'ald' }
+    ],
+    dlgs: {}
+  }
+};
+
+// ══════════════════════════════════════════
+//  HOTSPOT MANAGEMENT
+// ══════════════════════════════════════════
+function buildHotspots() {
+  document.querySelectorAll('.hs, .exbtn').forEach(e => e.remove());
+  const rm = ROOMS[G.room];
+  if (!rm) return;
+  const sc = document.getElementById('sc');
+  (rm.hs || []).filter(h => !G.flags['rx_' + h.id]).forEach(h => {
+    const el = document.createElement('div');
+    el.className = 'hs';
+    el.dataset.id = h.id;
+    el.style.cssText = 'left:' + (h.x*100) + '%;top:' + (h.y*100) + '%;width:' + (h.w*100) + '%;height:' + (h.h*100) + '%';
+    el.addEventListener('click', function(e) {
+      e.stopPropagation();
+      activeHS = h;
+      if (G.sel) { doUseOn(h); }
+      else { showVerbWheel(e); }
+    });
+    sc.appendChild(el);
+  });
+  (rm.exits || []).forEach(ex => {
+    const el = document.createElement('div');
+    el.className = 'exbtn';
+    el.textContent = ex.lbl;
+    el.style.cssText = ex.css;
+    el.onclick = function(){ goRoom(ex.room); };
+    sc.appendChild(el);
+  });
+}
+
+function removeHS(id) {
+  G.flags['rx_' + id] = 1;
+  document.querySelectorAll('.hs[data-id="' + id + '"]').forEach(e => e.remove());
+}
+
+// ══════════════════════════════════════════
+//  VERB WHEEL
+// ══════════════════════════════════════════
+function showVerbWheel(e) {
+  const vw = document.getElementById('vw');
+  const sr = document.getElementById('sc').getBoundingClientRect();
+  const px = (e.touches ? e.touches[0].clientX : e.clientX) - sr.left;
+  const py = (e.touches ? e.touches[0].clientY : e.clientY) - sr.top;
+  vw.style.left = Math.min(Math.max(px, 80), sr.width - 80) + 'px';
+  vw.style.top  = Math.min(Math.max(py, 58), sr.height - 58) + 'px';
+  vw.style.display = 'block';
+}
+function hideVerbWheel() { document.getElementById('vw').style.display = 'none'; }
+
+document.getElementById('sc').addEventListener('click', function(e) {
+  if (!e.target.classList.contains('hs') && !e.target.closest('#vw')) {
+    hideVerbWheel();
+    const sr = e.currentTarget.getBoundingClientRect();
+    const px = ((e.clientX - sr.left) / sr.width * 100);
+    document.getElementById('hero').style.left = 'calc(' + px + '% - 14px)';
+  }
+});
+
+function doVerb(verb) {
+  hideVerbWheel();
+  if (!activeHS) return;
+  const h = activeHS;
+
+  if (verb === 'Look') { showNarr([h.look || "Nothing remarkable."]); return; }
+
+  if (verb === 'Talk') {
+    if (typeof h.talk === 'string') { showDialogue(h.talk); return; }
+    showNarr([h.look || "There's nothing to say to that."]);
+    return;
+  }
+
+  if (verb === 'Take') {
+    if (typeof h.take === 'function') { h.take(); return; }
+    showNarr([h.take || "That isn't something Aldric can take."]);
+    return;
+  }
+
+  if (verb === 'Use') {
+    if (typeof h.use === 'function') { h.use(); return; }
+    if (typeof h.act === 'function') { h.act(); return; }
+    showNarr([h.use || "Using it produces no obvious result."]);
+    return;
+  }
+
+  if (verb === 'Give') { showNarr(["Aldric guards his few possessions carefully."]); return; }
+
+  if (verb === 'Push') {
+    if (typeof h.push === 'function') { h.push(); return; }
+    showNarr([h.push || "Nothing moves. Aldric's knee registers a formal complaint."]);
+  }
+}
+
+function doUseOn(h) {
+  const item = G.sel;
+  G.sel = null;
+  renderInventory();
+  showNarr(["Aldric tries the " + item.name + " on the " + h.lbl + ". Something about the gesture feels correct, even if the result is unclear."]);
+}
+
+// ══════════════════════════════════════════
+//  DIALOGUE
+// ══════════════════════════════════════════
+function showDialogue(key) {
+  const rm = ROOMS[G.room];
+  const data = rm.dlgs && rm.dlgs[key];
+  if (!data) return;
+  document.getElementById('dlgnpc').textContent = data.npc || '';
+  const ch = document.getElementById('dlgchoices');
+  ch.innerHTML = '';
+  data.lines.forEach(function(ln) {
+    if (ln.req && !G.flags[ln.req]) return;
+    const b = document.createElement('button');
+    b.className = 'dchoice';
+    b.textContent = ln.t;
+    b.onclick = function() {
+      if (ln.flags) Object.assign(G.flags, ln.flags);
+      showNarr([ln.r]);
+      if (ln.exit) { document.getElementById('dlgpanel').style.display = 'none'; }
+      else { showDialogue(key); }
+    };
+    ch.appendChild(b);
+  });
+  document.getElementById('dlgpanel').style.display = 'block';
+}
+
+// ══════════════════════════════════════════
+//  NARRATOR
+// ══════════════════════════════════════════
+function showNarr(lines, cb) {
+  narrLines = lines;
+  narrPos   = 0;
+  narrCb    = cb || null;
+  renderNarrLine();
+}
+
+function renderNarrLine() {
+  document.getElementById('nartxt').textContent = narrLines[narrPos] || '';
+  const co = document.getElementById('narcont');
+  if ((narrLines.length > 1 && narrPos < narrLines.length - 1) || narrCb) {
+    co.classList.add('show');
+  } else {
+    co.classList.remove('show');
+  }
+}
+
+function advNarr() {
+  if (narrPos < narrLines.length - 1) {
+    narrPos++;
+    renderNarrLine();
+  } else if (narrCb) {
+    var cb = narrCb;
+    narrCb = null;
+    cb();
+  } else {
+    document.getElementById('narcont').classList.remove('show');
+  }
+}
+
+// ══════════════════════════════════════════
+//  INVENTORY
+// ══════════════════════════════════════════
+function addItem(item) {
+  if (!G.inv.find(i => i.id === item.id)) {
+    G.inv.push(item);
+    renderInventory();
+  }
+}
+
+function renderInventory() {
+  const grid = document.getElementById('invgrid');
+  grid.innerHTML = '';
+  G.inv.forEach(function(item) {
+    const el = document.createElement('div');
+    el.className = 'iitem' + (G.sel && G.sel.id === item.id ? ' sel' : '');
+    el.innerHTML = '<div class="iico">' + item.icon + '</div><div class="iname">' + item.name + '</div>';
+    el.onclick = function() {
+      if (G.sel && G.sel.id === item.id) {
+        G.sel = null;
+        document.getElementById('invdesc').textContent = '';
+      } else {
+        G.sel = item;
+        document.getElementById('invdesc').textContent = item.desc;
+      }
+      renderInventory();
+    };
+    grid.appendChild(el);
+  });
+}
+
+function toggleInv() {
+  document.getElementById('invpanel').classList.toggle('open');
+}
+
+// ══════════════════════════════════════════
+//  ROOM TRANSITIONS
+// ══════════════════════════════════════════
+function goRoom(id) {
+  var fd = document.getElementById('fadelay');
+  fd.classList.add('in');
+  setTimeout(function() {
+    G.room = id;
+    document.getElementById('dlgpanel').style.display = 'none';
+    document.getElementById('invpanel').classList.remove('open');
+    var rm = ROOMS[id];
+    document.getElementById('barloc').textContent = rm.loc || id.toUpperCase();
+    drawCurrentRoom();
+    buildHotspots();
+    var rl = document.getElementById('rlbl');
+    rl.textContent = rm.name;
+    rl.classList.add('show');
+    setTimeout(function(){ rl.classList.remove('show'); }, 2800);
+    document.getElementById('hero').style.left = '44%';
+    if (rm.entry) showNarr(rm.entry);
+    fd.classList.remove('in');
+  }, 350);
+}
+
+function drawCurrentRoom() {
+  var rm = ROOMS[G.room];
+  if (rm && rm.draw) rm.draw();
+}
+
+// ══════════════════════════════════════════
+//  TITLE SCREEN STARS
+// ══════════════════════════════════════════
+function buildStars() {
+  var sf = document.getElementById('starfield');
+  for (var i = 0; i < 160; i++) {
+    var s = document.createElement('div');
+    s.className = 'star';
+    var sz = Math.random() > 0.7 ? 3 : 2;
+    s.style.cssText = 'left:' + (Math.random()*100) + '%;top:' + (Math.random()*100) + '%;width:' + sz + 'px;height:' + sz + 'px;--d:' + (2+Math.random()*5) + 's;--dl:' + (Math.random()*5) + 's';
+    sf.appendChild(s);
+  }
+}
+
+// ══════════════════════════════════════════
+//  GAME START
+// ══════════════════════════════════════════
+function startGame() {
+  var ts = document.getElementById('ts');
+  ts.style.transition = 'opacity 0.9s';
+  ts.style.opacity = '0';
+  setTimeout(function(){ ts.style.display = 'none'; }, 900);
+  addItem({ id:'worn_map', icon:'📜', name:'Worn Map',    desc:"A hand-drawn map of the known world. The word HERE is written, with great confidence, in entirely the wrong place." });
+  addItem({ id:'purse',    icon:'👝', name:'Empty Purse', desc:"A fine leather purse containing exactly nothing. At least it's a fine purse." });
+  goRoom('ald');
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+window.addEventListener('resize', function(){ resizeCanvas(); buildHotspots(); });
+document.body.addEventListener('touchmove', function(e){ e.preventDefault(); }, { passive: false });
+buildStars();
+resizeCanvas();
+</script>
+</body>
+</html>
